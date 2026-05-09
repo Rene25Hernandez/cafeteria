@@ -1,55 +1,89 @@
 body {
   font-family: Arial;
   margin: 0;
-  background-color: #001D4A;
+  padding: 0;
+  background: linear-gradient(205deg, rgb(42, 123, 155) 0%, rgb(87, 199, 133) 22%, rgb(237, 221, 83) 80%);
+  height: 100%;
+  box-sizing: border-box;
 }
 
 .header {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #006992;
-  color: #EAF8BF;
+  background-color: #324376;
+  color: #F5DD90;
+  padding: 15px;
+}
+
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  background-color: #F5DD90;
+  color: #F68E5F;
+  font-size: 26px;
+}
+
+.contendor {
   padding: 20px;
+}
+.contendor h2 {
+  color: #FFF;
+}
+
+.grid-planes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+@media (max-width: 768px) {
+  .grid-planes {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grid-entrenadores {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+@media (max-width: 768px) {
+  .grid-entrenadores {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background-color: #FFF;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+}
+.card h3 {
+  color: #F68E5F;
+}
+.card button {
+  background-color: #586BA4;
+  color: #F5DD90;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 8px;
+  font-weight: bold;
+}
+.card button:hover {
+  background-color: #F5DD90;
 }
 
 .footer {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #006992;
-  color: #EAF8BF;
+  background-color: #324376;
+  color: #F5DD90;
   padding: 8px;
-}
-
-.contenedor {
-  padding: 20px;
-}
-
-.grid-eventos {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-@media (max-width: 1024) {
-  .grid-eventos {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-@media (max-width: 600px) {
-  .grid-eventos {
-    grid-template-columns: 1fr;
-  }
-}
-
-.card {
-  background-color: #006992;
-  padding: 15px;
-  border-radius: 10px;
-  text-align: center;
-}
-.card h3 {
-  color: #EAF8BF;
 }
 
 /*# sourceMappingURL=styles.css.map */

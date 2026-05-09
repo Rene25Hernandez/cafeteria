@@ -1,3 +1,6 @@
-function verDetalle(evento){
-    alert("Mostrar detalles del evento de " + evento);
+function inscribete(plan){
+    alert("Te haz inscrito al plan " + plan);
+}
+function entrenador(entrenador){
+    alert("Haz seleccionado a tu entrenador " + entrenador)
 }
