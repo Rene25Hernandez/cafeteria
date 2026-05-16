@@ -1,26 +1,37 @@
-@mixin flex-center{
-    display: flex;
-    justify-content: center;
-    align-items: center;
+@mixin flex-center($direction: row) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: center;
+  align-items: center;
 }
 
-@mixin boton{
-    background-color: $color-terciario;
-    color: $color-primario;
-    border: none;
-    padding: 10px;
-    cursor: pointer;
-    border-radius: 8px;
-    font-weight: bold;
-
-    &:hover{
-        background-color: $color-primario;
+// Media queries anidables
+@mixin respond($size) {
+  @if $size == tablet {
+    @media (min-width: $tablet) {
+      @content;
     }
+  } @else if $size == desktop {
+    @media (min-width: $desktop) {
+      @content;
+    }
+  }
 }
 
-@mixin responsive($size){
-    @media(max-width: $size){
-        @content;
-    }
-
+// Mixin para botones
+@mixin boton($bg, $color) {
+  display: inline-block;
+  padding: 0.8em 2em;
+  background-color: $bg;
+  color: $color;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 4px;
+  transition:
+    background 0.3s,
+    transform 0.2s;
+  &:hover {
+    background-color: darken($bg, 10%);
+    transform: translateY(-1px);
+  }
 }

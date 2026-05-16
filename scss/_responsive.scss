@@ -1,0 +1,75 @@
+// ========== MÓVIL (max 767px) ==========
+@media (max-width: 767px) {
+  .nav {
+    position: relative;
+    .card {
+      height: 300px;
+    }
+  }
+  .nav_lista {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background-color: $color-dorado;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    text-align: center;
+    z-index: 10;
+  }
+  // Clase que agrega el JS
+  .nav--open .nav_lista {
+    display: flex;
+  }
+  .nav__toggle {
+    display: block;
+  }
+
+  // Ajustar header en móvil
+  .header {
+    flex-direction: column;
+    text-align: center;
+    h1 {
+      margin: 0.5rem 0;
+    }
+  }
+}
+
+// ========== TABLET (≥ 768px) ==========
+@include respond(tablet) {
+  .nav__toggle {
+    display: none;
+  }
+  .nav_lista {
+    display: flex;
+    flex-direction: row;
+    position: static;
+  }
+  // Grids del menú a 2 columnas
+  .grid-menu,
+  .grid-chocolates,
+  .grid-tes,
+  .grid-frias {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  // Destacados a 3 columnas
+  .destacados {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// ========== DESKTOP (≥ 1024px) ==========
+@include respond(desktop) {
+  // Grids del menú a 3 columnas
+  .grid-menu,
+  .grid-chocolates,
+  .grid-tes,
+  .grid-frias {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .hero h2 {
+    font-size: 3.5rem;
+  }
+}

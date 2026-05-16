@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moca & Bean | Contacto</title>
+
+    <!-- Fuentes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS compilado -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="header_logo">
+        <img src="img/Logo.png" alt="Logo de Moca & Bean" />
+      </div>
+      <h1>Moca & Bean | Tu Café Ideal</h1>
+
+      <nav class="nav" id="nav">
+        <ul class="nav_lista">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="menu.html">Menú</a></li>
+          <li><a href="contacto.html" class="active">Contacto</a></li>
+        </ul>
+        <button class="nav__toggle" id="nav-toggle">☰</button>
+      </nav>
+    </header>
+
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <main class="contenedor">
+      <h1>Contacto</h1>
+      <p class="contacto-intro">
+        Estaremos encantados de atenderte. Déjanos tu mensaje y te responderemos
+        a la brevedad.
+      </p>
+
+      <form id="formulario-contacto" class="form-contacto" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre completo *</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            placeholder="Ej. Mario Hernandez"
+            required
+          />
+          <span class="error-msg" id="error-nombre"></span>
+        </div>
+
+        <div class="campo">
+          <label for="email">Correo electrónico *</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Ej. mario@email.com"
+            required
+          />
+          <span class="error-msg" id="error-email"></span>
+        </div>
+
+        <div class="campo">
+          <label for="asunto">Asunto</label>
+          <input
+            type="text"
+            id="asunto"
+            name="asunto"
+            placeholder="Reserva, evento, sugerencia..."
+          />
+        </div>
+
+        <div class="campo">
+          <label for="mensaje">Mensaje *</label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            rows="5"
+            placeholder="Escribe tu mensaje aquí..."
+            required
+          ></textarea>
+          <span class="error-msg" id="error-mensaje"></span>
+        </div>
+
+        <button type="submit" class="btn">Enviar mensaje</button>
+      </form>
+
+      <!-- Alerta de éxito (oculta por defecto) -->
+      <div id="alerta-exito" class="alerta-exito" style="display: none">
+        <p>✅ ¡Mensaje enviado con éxito! Te contactaremos pronto.</p>
+      </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="footer_logo">
+        <img src="img/Logo.png" alt="Moca & Bean" />
+      </div>
+      <p>&copy; 2026 Moca & Bean. Todos los derechos reservados.</p>
+      <p>FULL STACK | INTECAP</p>
+    </footer>
+
+    <!-- Script menú hamburguesa -->
+    <script>
+      document
+        .getElementById("nav-toggle")
+        .addEventListener("click", function () {
+          document.getElementById("nav").classList.toggle("nav--open");
+        });
+    </script>
+
+    <!-- Script validación y alerta del formulario -->
+    <script>
+      const formulario = document.getElementById("formulario-contacto");
+      const exito = document.getElementById("alerta-exito");
+
+      // Limpiar mensajes de error al escribir
+      document
+        .querySelectorAll(".error-msg")
+        .forEach((span) => (span.textContent = ""));
+
+      formulario.addEventListener("submit", function (evento) {
+        evento.preventDefault(); // evita el envío real (no hay backend)
+
+        // Limpiar errores anteriores
+        document
+          .querySelectorAll(".error-msg")
+          .forEach((span) => (span.textContent = ""));
+
+        let valido = true;
+        const nombre = document.getElementById("nombre");
+        const email = document.getElementById("email");
+        const mensaje = document.getElementById("mensaje");
+        const errorNombre = document.getElementById("error-nombre");
+        const errorEmail = document.getElementById("error-email");
+        const errorMensaje = document.getElementById("error-mensaje");
+
+        // Validar nombre
+        if (!nombre.value.trim()) {
+          errorNombre.textContent = "El nombre es obligatorio.";
+          valido = false;
+        } else if (nombre.value.trim().length < 3) {
+          errorNombre.textContent =
+            "El nombre debe tener al menos 3 caracteres.";
+          valido = false;
+        }
+
+        // Validar email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email.value.trim()) {
+          errorEmail.textContent = "El correo electrónico es obligatorio.";
+          valido = false;
+        } else if (!emailRegex.test(email.value.trim())) {
+          errorEmail.textContent =
+            "Ingresa un correo válido (ej: nombre@dominio.com).";
+          valido = false;
+        }
+
+        // Validar mensaje
+        if (!mensaje.value.trim()) {
+          errorMensaje.textContent = "El mensaje no puede estar vacío.";
+          valido = false;
+        } else if (mensaje.value.trim().length < 10) {
+          errorMensaje.textContent =
+            "El mensaje debe tener al menos 10 caracteres.";
+          valido = false;
+        }
+
+        if (valido) {
+          // Simulación de envío exitoso
+          formulario.style.display = "none";
+          exito.style.display = "block";
+          // Opcional: resetear el formulario (descomenta si quieres que se borre)
+          // formulario.reset();
+        }
+      });
+
+      // Permitir reintentar: ocultar alerta y mostrar formulario otra vez (clic en la alerta)
+      exito.addEventListener("click", function () {
+        exito.style.display = "none";
+        formulario.style.display = "block";
+        formulario.reset();
+      });
+    </script>
+  </body>
+</html>

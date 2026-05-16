@@ -1,8 +1,14 @@
-$color-fondo: (205deg,rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 22%, rgba(237, 221, 83, 1) 80%);
-$color-primario: #F5DD90;
-$color-secundario: #F68E5F;
-$color-terciario: #586BA4;
-$color-oscuro: #324376;
-$color-blanco: #FFF;
+$color-fondo: #faf7f2;
+$color-principal: #4a3728;
+$color-dorado: #d4a574;
+$color-vibrante: #7d9b76;
+$color-textoprincipal: #2e241e;
+$color-textosecundario: #fffcf8;
+$color-sutil: #c27a5a;
+$color-espresso: #4a3728;
 
-$fuente: Arial;
+$fuente-titulos: "Playfair Display", serif;
+$fuente-cuerpo: "Lato", sans-serif;
+
+$tablet: 768px;
+$desktop: 1024px;

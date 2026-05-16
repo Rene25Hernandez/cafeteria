@@ -1,62 +1,93 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AHD1-1</title>
-</head>
-<body>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moca & Bean | Inicio</title>
+
+    <!-- Fuentes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS compilado -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
     <header class="header">
-        <h1>Gimnacio Fit</h1>
-        <link rel="stylesheet" href="css/styles.css">
+      <div class="header_logo">
+        <img src="img/logo.png" alt="Logo de Moca & Bean" />
+      </div>
+      <h1>Moca & Bean | Tu Café Ideal</h1>
+
+      <nav class="nav" id="nav">
+        <ul class="nav_lista">
+          <li><a href="index.html" class="active">Inicio</a></li>
+          <li><a href="menu.html">Menú</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+        <button class="nav__toggle" id="nav-toggle">☰</button>
+      </nav>
     </header>
 
-    <section class="hero">
-        <h2>Transforma tu Cuerpo</h2>
-    </section>
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <h2>El arte del buen café</h2>
+        <div class="hero__botones">
+          <a href="menu.html" class="btn">Ver menú</a>
+          <a href="contacto.html" class="btn">Contacto</a>
+        </div>
+      </section>
 
-    <main class="contenedor">
-        <!-- PLANES -->
-         <h2>Planes</h2>
-         <section class="grid-planes">
-            <div class="card">
-                <h3>Básico</h3>
-                <p>Acceso general al Gimnacio</p>
-                <button onclick="Inscribete('Basico')">Inscribete</button>
-            </div>
-            <div class="card">
-                <h3>Premium</h3>
-                <p>Clases Grupales</p>
-                <button onclick="Inscribete('Premium')">Inscribete</button>
-            </div>
-            <div class="card">
-                <h3>Pro</h3>
-                <p>Entrenador Personal</p>
-                <button onclick="Inscribete('Pro')">Inscribete</button>
-            </div>
-         </section>
-
-         <!-- ENTRENADORES -->
-         <h2>ENTRENADORES</h2>
-         <section class="grid-entrenadores">
-            <div class="card">
-                <h3>David Roberto</h3>
-                <p>Entrenador de Fuerza</p>
-                <button onclick="entrenador('David Roberto')">Selecciona a tu Entrenador</button>
-            </div>
-            <div class="card">
-                <h3>Dalia Rodriguez</h3>
-                <p>Entrenador Crossfit</p>
-                <button onclick="entrenador('Dalia Rodriguez')">Selecciona a tu Entrenador</button>
-            </div>
-         </section>
+      <!-- Sección de destacados (opcional pero recomendada) -->
+      <section class="contenedor">
+        <h2 class="seccion-titulo">Nuestra esencia</h2>
+        <div class="destacados">
+          <article class="destacado">
+            <img src="img/image.png" alt="Granos de café seleccionados" />
+            <h3>Granos seleccionados</h3>
+            <p>
+              Trabajamos con fincas de comercio justo para traerte lo mejor.
+            </p>
+          </article>
+          <article class="destacado">
+            <img src="img/descarga.jpg" alt="Barista preparando café" />
+            <h3>Baristas expertos</h3>
+            <p>Nuestro equipo transforma cada taza en una experiencia única.</p>
+          </article>
+          <article class="destacado">
+            <img
+              src="img/descarga (1).jpg"
+              alt="Ambiente acogedor de la cafetería"
+            />
+            <h3>Ambiente acogedor</h3>
+            <p>El espacio perfecto para trabajar, leer o conversar.</p>
+          </article>
+        </div>
+      </section>
     </main>
 
+    <!-- ===== FOOTER ===== -->
     <footer class="footer">
-        <p>2026 Gimnacio Fit</p>
-
+      <div class="footer_logo">
+        <img src="img/logo.png" alt="Moca & Bean" />
+      </div>
+      <p>&copy; 2026 Moca & Bean. Todos los derechos reservados.</p>
+      <p>FULL STACK | INTECAP</p>
     </footer>
 
-    <script src="js/app.js"></script>
-</body>
+    <!-- Script menú hamburguesa -->
+    <script>
+      document
+        .getElementById("nav-toggle")
+        .addEventListener("click", function () {
+          document.getElementById("nav").classList.toggle("nav--open");
+        });
+    </script>
+  </body>
 </html>
